@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 构建产物
+build/
+dist/
+*.spec.bak
+*.exe
+*.msi
+
+# 本地设置与日志
+*.log
+*.tmp
+.idea/
+.vscode/
+.DS_Store
+
+# 工作目录备份
+_backup/
