@@ -14,7 +14,7 @@ OUTPUT = REPO / "dist" / "AirPlay白板投屏助手.exe"
 def main() -> int:
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", str(SPEC)]
     subprocess.check_call(cmd, cwd=str(REPO))
-    print("EXE:", OUTPUT)
+    print("EXE built successfully:", OUTPUT.exists(), "bytes:", OUTPUT.stat().st_size if OUTPUT.exists() else 0)
     return 0
 
 
