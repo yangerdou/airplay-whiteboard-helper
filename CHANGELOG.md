@@ -1,5 +1,11 @@
 # 更新日志
 
+## v0.1.1 — 2026-12-31
+
+- 新增「华为 IdeaHub 通道」入口：一键打开 Windows 无线显示（Win+K / Miracast）、启动或下载 IdeaShare 客户端。
+- 新增网络自检：本机 IPv4、mDNS 组播探测、防火墙端口核查、白板 IP 网段与连通性、端口探测及白板端设置清单。
+- 适配 HUAWEI IdeaHub B3（无 AirPlay 接收）的投屏路径与文档说明。
+
 ## v0.1.0 — 2026-12-29
 
 - 基于 MirrorBridge v0.3.0 拆分出独立仓库结构。

@@ -41,11 +41,11 @@ jobs:
           if-no-files-found: error
 
       - name: Create GitHub Release
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0
-          name: v0.1.0
-          body: Windows 走 AirPlay 通道向会议白板无线投屏，中文界面，单文件 exe 内置 FFmpeg。
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body: Windows 走 AirPlay 通道向会议白板无线投屏，中文界面，单文件 exe 内置 FFmpeg；新增华为 IdeaHub 通道（Miracast / IdeaShare / 网络自检）。
           files: dist/AirPlay白板投屏助手.exe
           make_latest: true
