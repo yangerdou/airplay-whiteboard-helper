@@ -33,11 +33,13 @@ hidden = (
     ]
 )
 
+bridge_src = os.path.join(REPO, "launcher", "ideashare_bridge.py")
+
 a = Analysis(
     [os.path.join(REPO, "launcher", "airplay_whiteboard.py")],
     pathex=[SRC, os.path.join(REPO, "launcher")],
     binaries=[(ffmpeg_exe, "ffmpeg")],
-    datas=[],
+    datas=[(bridge_src, "ideashare")] if os.path.isfile(bridge_src) else [],
     hiddenimports=hidden,
     excludes=["tkinter", "imageio_ffmpeg", "matplotlib", "PIL", "pytest", "IPython"],
     noarchive=False,
