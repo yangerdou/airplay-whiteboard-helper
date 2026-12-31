@@ -1,16 +1,9 @@
 # 更新日志
 
-## v0.1.2 — 2026-12-31
+## v0.1.3 — 2026-12-31
 
-- 华为 IdeaHub 直连改为真实协议调用：集成 32 位 `ideashare_bridge.py`，通过 ctypes 调用华为公开 Windows C++ SDK 的 `Create / SetPolicy / Discover / Connect / StartSharing / StopSharing / Disconnect`，无需打开 Win+K 或 IdeaShare 客户端窗口。
-- 保留 TCP 8099 `IdeaShareAdapter.exe` 通道，检测到新版 SDK 时优先使用。
-- 打包内嵌 32 位桥接脚本；华为 SDK 二进制仅本机读取，不进 Release。
-
-## v0.1.1 — 2026-12-31
-
-- 新增「华为 IdeaHub 通道」入口：一键打开 Windows 无线显示（Win+K / Miracast）、启动或下载 IdeaShare 客户端。
-- 新增网络自检：本机 IPv4、mDNS 组播探测、防火墙端口核查、白板 IP 网段与连通性、端口探测及白板端设置清单。
-- 适配 HUAWEI IdeaHub B3（无 AirPlay 接收）的投屏路径与文档说明。
+- 移除华为 IdeaHub 通道及 IdeaShare SDK 集成，回归纯 AirPlay / Cast 投屏。
+- 删除本机 IdeaShare 桥接脚本与运行库依赖。
 
 ## v0.1.0 — 2026-12-29
 

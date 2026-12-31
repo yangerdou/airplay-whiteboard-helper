@@ -18,15 +18,6 @@
 4. 白板屏幕出现 4 位 PIN 后，在电脑弹窗中输入并确认。
 5. 连接成功后白板显示电脑画面；可开启/关闭系统声音。
 
-## 华为 IdeaHub（B3 等无 AirPlay 接收的白板）
-
-窗口中部「华为 IdeaHub 通道」：
-
-1. **本机运行库**：`%LOCALAPPDATA%\AirPlayBoard\ideashare_runtime\` 放 32 位 Python、华为 IdeaShare Windows SDK DLL 与 `ideashare_bridge.py`。新版 SDK 若含 `IdeaShareAdapter.exe` 则自动优先走 TCP 8099 接口；否则走 C++ SDK 桥接。运行库不随 Release 分发。
-2. **一键直连**：在「白板投屏码」输入白板屏幕上的 6–8 位投屏码，点「一键连接并投屏」，软件自动完成 `Create → Discover → Connect → StartSharing`，全程不打开 Win+K 或 IdeaShare 客户端窗口。停止点「停止 IdeaHub 投屏」。
-3. **网络自检**：可选填白板 IP，一键输出本机网段、mDNS 组播、防火墙端口、Ping 与 IdeaShare 端口探测结果及白板端设置清单。
-4. **备用入口**：「Windows 无线显示」打开系统 Miracast 面板，「IdeaShare 客户端」启动或下载华为官方客户端。
-
 ## 停止与退出
 
 - 停止投屏：再次点击「在白板上显示我的屏幕」按钮，或点托盘图标中的停止。

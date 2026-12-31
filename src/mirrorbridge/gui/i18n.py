@@ -1166,20 +1166,6 @@ _STRINGS: dict[str, dict[str, str]] = {
     "ui_mirror_framerate": {"en": "Frame rate when mirroring", "es": "Cuadros por segundo al duplicar"},
     "ui_details": {"en": "Technical details (for reporting a problem)",
                    "es": "Detalles técnicos (para reportar un problema)"},
-    "ui_huawei_section": {"en": "Huawei IdeaHub channel (B3 / Miracast / IdeaShare)"},
-    "ui_huawei_hint": {"en": "Enter the board's projection code to cast directly. Requires Huawei IdeaShare Windows SDK installed locally (not bundled)."},
-    "ui_huawei_code": {"en": "Projection code shown on the board (6-8 characters)"},
-    "ui_huawei_connect": {"en": "Connect & cast now"},
-    "ui_huawei_stop": {"en": "Stop IdeaHub casting"},
-    "ui_huawei_miracast": {"en": "Fallback: Windows wireless display"},
-    "ui_huawei_ideashare": {"en": "Fallback: IdeaShare client"},
-    "ui_huawei_ip": {"en": "Board IP (optional, e.g. 192.168.0.116)"},
-    "ui_huawei_diag": {"en": "Network self-check"},
-    "ui_huawei_busy": {"en": "Checking…"},
-    "ui_huawei_miracast_opened": {"en": "Windows wireless display is open. Pick the IdeaHub when it appears."},
-    "ui_huawei_miracast_failed": {"en": "Could not open the wireless display panel. Press Win+K manually."},
-    "ui_huawei_ideashare_started": {"en": "IdeaShare started. Enter the projection code shown on the board."},
-    "ui_huawei_ideashare_download": {"en": "IdeaShare was not found; the official download page is open. Enter the board's projection code after installing."},
 }
 
 _lang = DEFAULT
