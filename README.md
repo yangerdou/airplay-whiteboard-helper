@@ -10,7 +10,7 @@ Windows 电脑通过 AirPlay 通道向会议白板无线投屏。适用于只开
 - 整屏、单个应用窗口、扩展屏投屏，附带系统音频。
 - 三条通道自动降级：AirPlay 2 低延迟镜像（PIN + FairPlay）、兼容投屏、Google Cast。
 - 支持「按 IP 地址添加」设备，应对 mDNS 发现不到白板的情况。
-- 华为 IdeaHub 通道：一键打开 Windows 无线显示（Win+K / Miracast）、启动或下载 IdeaShare 客户端、网络自检与白板 IP 连通性检测。
+- 华为 IdeaHub 通道：输入白板投屏码一键直连投屏（优先对接本机 IdeaShare SDK 的 TCP 8099 接口，否则调用华为公开 Windows C++ SDK 的 `Create → Discover → Connect → StartSharing`）；另备 Miracast / IdeaShare 客户端入口与网络自检。
 - 首次启动自动申请放行本机防火墙端口。
 
 ## 下载与运行
@@ -27,7 +27,8 @@ Windows 电脑通过 AirPlay 通道向会议白板无线投屏。适用于只开
 
 ## 已知限制
 
-- 华为 IdeaHub B3 等机型官方不提供 AirPlay 接收，设备列表不会出现它们；请使用窗口中的「华为 IdeaHub 通道」（Miracast 或 IdeaShare 投屏码）。
+- 华为 IdeaHub B3 等机型官方不提供 AirPlay 接收，设备列表不会出现它们；请使用窗口中的「华为 IdeaHub 通道」输入投屏码直连。
+- 华为 IdeaShare SDK 属华为软件，许可不允许随本项目再分发；Release 仅含本程序，不含华为 DLL。直连需本机 `%LOCALAPPDATA%\AirPlayBoard\ideashare_runtime\`（32 位 Python + 华为公开 Windows SDK DLL + `ideashare_bridge.py`）。新版 SDK 含 `IdeaShareAdapter.exe` 时自动优先走 8099 接口。
 - 电脑与白板须在同一局域网；部分白板开启 AP 热点时须连其 Wi-Fi。
 - AirPlay 2 配对依赖白板固件实现，个别白板在配对阶段返回 `Invalid file`，只能走兼容投屏通道（延迟约 3–7 秒）。
 - 兼容投屏与白板协议实现相关，无法保证所有型号均可用；现场不兼容时可打开「技术详情」导出日志提 Issue。
