@@ -46,6 +46,6 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
-          body: Windows 走 AirPlay 通道向会议白板无线投屏，中文界面，单文件 exe 内置 FFmpeg；新增华为 IdeaHub 通道（Miracast / IdeaShare / 网络自检）。
+          body: Windows 走 AirPlay 通道向会议白板无线投屏，中文界面，单文件 exe 内置 FFmpeg；华为 IdeaHub 通道支持输入投屏码一键直连（需本机 ideashare_runtime 运行库，SDK 二进制不随 Release 分发）。
           files: dist/AirPlay白板投屏助手.exe
           make_latest: true
