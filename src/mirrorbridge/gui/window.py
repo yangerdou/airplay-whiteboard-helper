@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
 from .. import APP_NAME, ffmpeg, routes, vdisplay
 from ..devices import Device
 from ..session import State
-from . import huawei
+from . import huawei, ideashare
 from .controller import Controller
 from .extend import EXTEND_SIZES, error_text, size_label
 from .i18n import LANGUAGES, language, language_menu_title, say, tr
@@ -210,19 +210,31 @@ class MainWindow(QMainWindow):
         frow.addStretch(1)
         layout.addLayout(frow)
 
-        # Huawei IdeaHub channel: B3 has no AirPlay receiver; Miracast and IdeaShare are the paths
+        # Huawei IdeaHub channel: direct SDK casting by projection code, plus fallbacks
         self.huawei_section = Section()
         self.huawei_hint = _hint()
         self.huawei_section.content.addWidget(self.huawei_hint)
-        mrow = QHBoxLayout()
+        crow = QHBoxLayout()
+        self.huawei_code = QLineEdit()
+        self.huawei_code.setMaxLength(16)
+        self.huawei_connect_btn = QPushButton()
+        self.huawei_connect_btn.setObjectName("cast")
+        self.huawei_connect_btn.clicked.connect(lambda: self._huawei_clicked("connect"))
+        crow.addWidget(self.huawei_code, 1)
+        crow.addWidget(self.huawei_connect_btn)
+        self.huawei_section.content.addLayout(crow)
+        brow = QHBoxLayout()
+        self.huawei_stop_btn = QPushButton()
+        self.huawei_stop_btn.clicked.connect(lambda: self._huawei_clicked("stop"))
         self.huawei_miracast_btn = QPushButton()
         self.huawei_miracast_btn.clicked.connect(lambda: self._huawei_clicked("miracast"))
         self.huawei_ideashare_btn = QPushButton()
         self.huawei_ideashare_btn.clicked.connect(lambda: self._huawei_clicked("ideashare"))
-        mrow.addWidget(self.huawei_miracast_btn)
-        mrow.addWidget(self.huawei_ideashare_btn)
-        mrow.addStretch(1)
-        self.huawei_section.content.addLayout(mrow)
+        brow.addWidget(self.huawei_stop_btn)
+        brow.addWidget(self.huawei_miracast_btn)
+        brow.addWidget(self.huawei_ideashare_btn)
+        brow.addStretch(1)
+        self.huawei_section.content.addLayout(brow)
         iprow = QHBoxLayout()
         self.huawei_ip = QLineEdit()
         self.huawei_diag_btn = QPushButton()
@@ -232,8 +244,23 @@ class MainWindow(QMainWindow):
         self.huawei_section.content.addLayout(iprow)
         self.huawei_report = QPlainTextEdit()
         self.huawei_report.setReadOnly(True)
-        self.huawei_report.setMinimumHeight(120)
+        self.huawei_report.setMinimumHeight(110)
         self.huawei_section.content.addWidget(self.huawei_report)
+        adapter = ideashare.find_adapter()
+        bridge = ideashare.find_bridge()
+        if adapter:
+            self.huawei_report.setPlainText("IdeaShare SDK 就绪：" + adapter)
+        elif bridge:
+            self.huawei_report.setPlainText(
+                "IdeaShare 直连引擎就绪：" + bridge[1] + "\n"
+                "输入白板屏幕上的 6–8 位投屏码，点「一键连接并投屏」即可。\n"
+                "白板端需开启「投屏」并显示投屏码。"
+            )
+        else:
+            self.huawei_report.setPlainText(
+                "直连准备：将华为 IdeaShare Windows SDK 解压到本程序同级的 ideashare_sdk 文件夹，\n"
+                "再输入白板投屏码点「一键连接并投屏」。\n官方下载：" + huawei.IDEA_SHARE_URL
+            )
         self.huawei_section.set_open(True)
         layout.addWidget(self.huawei_section)
 
@@ -372,12 +399,15 @@ class MainWindow(QMainWindow):
                             (self.mirror_sharp_cb, "mirror_sharp"),
                             (self.file_btn, "play_file"),
                             (self.cast_btn, "ui_cast_instead"), (self.another_btn, "ui_try_another"),
+                            (self.huawei_connect_btn, "ui_huawei_connect"),
+                            (self.huawei_stop_btn, "ui_huawei_stop"),
                             (self.huawei_miracast_btn, "ui_huawei_miracast"),
                             (self.huawei_ideashare_btn, "ui_huawei_ideashare"),
                             (self.huawei_diag_btn, "ui_huawei_diag")):
             button.setText(tr(key))
         self.huawei_section.set_title(tr("ui_huawei_section"))
         self.huawei_hint.setText(tr("ui_huawei_hint"))
+        self.huawei_code.setPlaceholderText(tr("ui_huawei_code"))
         self.huawei_ip.setPlaceholderText(tr("ui_huawei_ip"))
         self.refresh_win.setToolTip(tr("ui_refresh_windows"))
         self.mirror_sound_cb.setToolTip(tr("mirror_sound_hint"))
@@ -591,7 +621,19 @@ class MainWindow(QMainWindow):
         self.c.toggle_cast()
 
     def _huawei_clicked(self, action: str) -> None:
-        if action == "miracast":
+        if action == "connect":
+            self.huawei_connect_btn.setEnabled(False)
+            self.huawei_connect_btn.setText(tr("ui_huawei_busy"))
+            QCoreApplication.processEvents()
+            try:
+                _ok, report = ideashare.connect_and_share(self.huawei_code.text())
+            finally:
+                self.huawei_connect_btn.setEnabled(True)
+                self.huawei_connect_btn.setText(tr("ui_huawei_connect"))
+            self.huawei_report.setPlainText(report)
+        elif action == "stop":
+            self.huawei_report.setPlainText(ideashare.stop_sharing())
+        elif action == "miracast":
             key = "ui_huawei_miracast_opened" if huawei.open_miracast() == "miracast_opened" else "ui_huawei_miracast_failed"
             self.huawei_report.setPlainText(tr(key))
         elif action == "ideashare":
